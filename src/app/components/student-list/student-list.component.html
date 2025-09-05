@@ -1,0 +1,76 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span><i class="fas fa-list me-2"></i> Student Records</span>
+    <button class="btn btn-primary" (click)="openForm('add')">
+      <i class="fas fa-plus me-1"></i> Add New Student
+    </button>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student Name</th>
+            <th>City</th>
+            <th>Birth Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let student of students; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.city }}</td>
+            <td>{{ formatDate(student.birthDate) }}</td>
+            <td>
+              <span class="status-badge" 
+                [class.badge-active]="student.isActive" 
+                [class.badge-inactive]="!student.isActive">
+                {{ student.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+            <td class="action-buttons">
+              <button class="btn btn-sm btn-info me-1" (click)="openForm('view', student.id)">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="btn btn-sm btn-warning me-1" (click)="openForm('edit', student.id)">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="deleteStudent(student.id)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Modal -->
+<div class="custom-modal-backdrop" *ngIf="isFormOpen" (click)="closeForm()"></div>
+<div class="custom-modal" *ngIf="isFormOpen" [ngClass]="{'maximized': isMaximized}">
+  <div class="custom-modal-content">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5 class="mb-0">Student Form</h5>
+      <div>
+        <!-- Maximize/Restore button -->
+        <button class="btn btn-sm btn-secondary me-2" (click)="toggleMaximize()">
+          <i [class]="isMaximized ? 'fas fa-compress' : 'fas fa-expand'"></i>
+        </button>
+
+        <!-- Close button -->
+        <button class="close-btn" (click)="closeForm()">×</button>
+      </div>
+    </div>
+
+    <app-student-form 
+      [studentId]="selectedStudentId"
+      [mode]="formMode"
+      (studentSaved)="reloadStudents()"
+      (formClosed)="closeForm()">
+    </app-student-form>
+  </div>
+</div>

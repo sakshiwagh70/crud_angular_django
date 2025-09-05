@@ -1,0 +1,29 @@
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.app-header {
+  background: linear-gradient(120deg, #4e73df, #6f42c1);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.app-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.app-subtitle {
+  margin: 5px 0 0;
+  font-weight: 300;
+}
+
+.app-content {
+  padding: 25px;
+}
